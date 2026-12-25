@@ -1,0 +1,1679 @@
+/* ===========================================
+   NOVA CONVERTER V2
+   LAYOUT SYSTEM
+=========================================== */
+
+/* ==========================
+   ROOT VIEW
+========================== */
+
+.converter-view{
+
+    display:none;
+
+    flex:1;
+
+    min-width:0;
+
+    min-height:100dvh;
+
+    overflow:hidden;
+
+    flex-direction:column;
+
+    background:transparent;
+
+}
+
+.converter-view.active{
+
+    display:flex;
+
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.converter-header{
+
+    flex-shrink:0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:24px;
+
+    padding:24px 28px;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.converter-header-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    min-width:0;
+
+}
+
+.converter-header-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-shrink:0;
+
+}
+
+/* ==========================
+   BODY
+========================== */
+
+.converter-body{
+
+    flex:1;
+
+    min-height:0;
+
+    display:grid;
+
+    grid-template-columns:
+
+        minmax(0,1fr)
+
+        340px;
+
+    gap:24px;
+
+    padding:24px;
+
+    overflow:hidden;
+
+}
+
+/* ==========================
+   MAIN
+========================== */
+
+.converter-main{
+
+    min-width:0;
+
+    min-height:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.converter-sidebar{
+
+    min-width:0;
+
+    min-height:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* ==========================
+   PRESETS
+========================== */
+
+.converter-presets{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(3,minmax(0,1fr));
+
+    gap:14px;
+
+}
+
+/* ==========================
+   FORM
+========================== */
+
+.converter-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+
+    flex-shrink:0;
+
+}
+
+/* ==========================
+   ROW
+========================== */
+
+.converter-row{
+
+    display:grid;
+
+    gap:18px;
+
+}
+
+.converter-row:first-child{
+
+    grid-template-columns:1fr;
+
+}
+
+.converter-units{
+
+    grid-template-columns:
+
+        minmax(0,1fr)
+
+        72px
+
+        minmax(0,1fr);
+
+    align-items:end;
+
+}
+
+.converter-row:last-child{
+
+    grid-template-columns:1fr;
+
+}
+
+/* ==========================
+   FIELD
+========================== */
+
+.converter-field{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    min-width:0;
+
+}
+
+/* ==========================
+   RESULT
+========================== */
+
+.converter-result-card{
+
+    flex-shrink:0;
+
+}
+
+/* ==========================
+   HISTORY
+========================== */
+
+.history-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    flex:1;
+
+    min-height:0;
+
+}
+
+.history-list{
+
+    flex:1;
+
+    overflow:auto;
+
+}
+
+/* ==========================
+   FAVORITES
+========================== */
+
+.favorites-panel{
+
+    position:fixed;
+
+    top:0;
+
+    right:-420px;
+
+    width:390px;
+
+    max-width:92vw;
+
+    height:100dvh;
+
+    z-index:1500;
+
+}
+
+/* ===========================================
+   NOVA CONVERTER V2
+   COMPONENTS
+=========================================== */
+
+/* ==========================
+   HEADER
+========================== */
+
+.converter-title{
+
+    font-size:2rem;
+
+    font-weight:800;
+
+    line-height:1;
+
+    color:var(--text-primary);
+
+}
+
+.converter-subtitle{
+
+    color:var(--text-secondary);
+
+    font-size:.95rem;
+
+}
+
+/* ==========================
+   HEADER BUTTONS
+========================== */
+
+.header-icon-btn{
+
+    width:52px;
+
+    height:52px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    color:var(--text-primary);
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    transition:.25s;
+
+}
+
+.header-icon-btn:hover{
+
+    transform:translateY(-2px);
+
+    background:var(--glass-hover);
+
+}
+
+/* ==========================
+   GLASS CARD
+========================== */
+
+.converter-card,
+.converter-result-card,
+.history-card{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(24px);
+
+    border:1px solid var(--border);
+
+    border-radius:30px;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ==========================
+   PRESET CARD
+========================== */
+
+.preset-card{
+
+    height:88px;
+
+    padding:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:6px;
+
+    border-radius:22px;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid var(--border);
+
+    transition:.25s;
+
+}
+
+.preset-card span{
+
+    font-size:.8rem;
+
+    color:var(--text-secondary);
+
+}
+
+.preset-card strong{
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    color:var(--text-primary);
+
+}
+
+.preset-card:hover{
+
+    transform:translateY(-4px);
+
+    border-color:var(--primary);
+
+    box-shadow:0 16px 34px rgba(124,92,255,.18);
+
+}
+
+/* ==========================
+   FORM CARD
+========================== */
+
+.converter-card{
+
+    padding:28px;
+
+}
+
+/* ==========================
+   LABEL
+========================== */
+
+.converter-field label{
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+    color:var(--text-secondary);
+
+}
+
+/* ==========================
+   INPUT
+========================== */
+
+.converter-field input,
+.converter-field select{
+
+    height:64px;
+
+    width:100%;
+
+    padding:0 20px;
+
+    border-radius:18px;
+
+    border:1px solid var(--border);
+
+    outline:none;
+
+    color:var(--text-primary);
+
+    background:rgba(255,255,255,.04);
+
+    transition:.25s;
+
+}
+
+.converter-field input:focus,
+.converter-field select:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+    0 0 0 4px rgba(124,92,255,.15);
+
+}
+
+/* ==========================
+   SWAP
+========================== */
+
+.swap-btn{
+
+    width:72px;
+
+    height:72px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:1.5rem;
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    var(--primary),
+
+    var(--primary-hover)
+
+    );
+
+    box-shadow:
+
+    var(--glow-primary);
+
+    transition:.35s;
+
+}
+
+.swap-btn:hover{
+
+    transform:
+
+    rotate(180deg)
+
+    scale(1.08);
+
+}
+
+/* ==========================
+   RESULT
+========================== */
+
+.converter-result-card{
+
+    padding:28px;
+
+    text-align:center;
+
+}
+
+.result-label{
+
+    display:block;
+
+    margin-bottom:12px;
+
+    color:var(--text-secondary);
+
+    font-size:.9rem;
+
+}
+
+.converter-result-card h2{
+
+    font-size:clamp(2.6rem,5vw,4rem);
+
+    font-weight:800;
+
+    color:var(--primary);
+
+    word-break:break-word;
+
+}
+
+/* ==========================
+   RESULT BUTTONS
+========================== */
+
+.result-actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:24px;
+
+}
+
+.action-btn{
+
+    min-width:120px;
+
+    height:46px;
+
+    padding:0 18px;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    color:var(--text-primary);
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid var(--border);
+
+    transition:.25s;
+
+}
+
+.action-btn:hover{
+
+    transform:translateY(-2px);
+
+    border-color:var(--primary);
+
+}
+
+/* ==========================
+   HISTORY
+========================== */
+
+.history-card{
+
+    padding:22px;
+
+}
+
+.history-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.history-header h3{
+
+    font-size:1.15rem;
+
+    font-weight:700;
+
+}
+
+.history-header button{
+
+    padding:8px 14px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    color:#ef4444;
+
+    background:rgba(239,68,68,.08);
+
+    border:1px solid rgba(239,68,68,.12);
+
+}
+
+.history-header button:hover{
+
+    background:rgba(239,68,68,.15);
+
+}
+
+.history-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+/* ==========================
+   HISTORY ITEM
+========================== */
+
+.converter-history-item{
+
+    padding:14px 16px;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid var(--border);
+
+    transition:.25s;
+
+}
+
+.converter-history-item:hover{
+
+    transform:translateX(4px);
+
+    border-color:var(--primary);
+
+}
+
+/* ===========================================
+   NOVA CONVERTER V2
+   RESPONSIVE
+=========================================== */
+
+/* ==========================
+   LARGE DESKTOP
+========================== */
+
+@media (min-width:1600px){
+
+    .converter-body{
+
+        grid-template-columns:
+            minmax(0,1fr)
+            380px;
+
+        gap:28px;
+
+    }
+
+    .converter-presets{
+
+        grid-template-columns:
+            repeat(3,1fr);
+
+    }
+
+}
+
+/* ==========================
+   DESKTOP
+========================== */
+
+@media (min-width:1200px){
+
+    .converter-view{
+
+        height:100dvh;
+
+    }
+
+    .converter-body{
+
+        overflow:hidden;
+
+    }
+
+    .converter-main{
+
+        overflow:hidden;
+
+    }
+
+    .converter-sidebar{
+
+        overflow:hidden;
+
+    }
+
+}
+
+/* ==========================
+   LAPTOP
+========================== */
+
+@media (max-width:1199px){
+
+    .converter-body{
+
+        grid-template-columns:
+            minmax(0,1fr)
+            300px;
+
+        gap:20px;
+
+        padding:20px;
+
+    }
+
+    .converter-presets{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+    .converter-card{
+
+        padding:22px;
+
+    }
+
+}
+
+/* ==========================
+   TABLET
+========================== */
+
+@media (max-width:991px){
+
+    .converter-body{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:18px;
+
+        overflow:hidden;
+
+    }
+
+    .converter-main{
+
+        flex:1;
+
+    }
+
+    .converter-sidebar{
+
+        flex-shrink:0;
+
+    }
+
+    .history-card{
+
+        max-height:180px;
+
+    }
+
+    .converter-presets{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width:767px){
+
+    .converter-header{
+
+        padding:18px;
+
+    }
+
+    .converter-title{
+
+        font-size:1.45rem;
+
+    }
+
+    .converter-subtitle{
+
+        display:none;
+
+    }
+
+    .converter-body{
+
+        padding:16px;
+
+        gap:16px;
+
+    }
+
+    .converter-presets{
+
+        grid-template-columns:1fr;
+
+        gap:10px;
+
+    }
+
+    .preset-card{
+
+        min-height:64px;
+
+    }
+
+    .converter-card{
+
+        padding:18px;
+
+        gap:18px;
+
+    }
+
+    .converter-units{
+
+        grid-template-columns:1fr;
+
+        gap:14px;
+
+    }
+
+    .swap-btn{
+
+        justify-self:center;
+
+        width:64px;
+
+        height:64px;
+
+    }
+
+    .converter-field input,
+    .converter-field select{
+
+        height:56px;
+
+    }
+
+    .converter-result-card{
+
+        padding:22px;
+
+    }
+
+    .converter-result-card h2{
+
+        font-size:2.2rem;
+
+    }
+
+    .result-actions{
+
+        flex-direction:column;
+
+    }
+
+    .action-btn{
+
+        width:100%;
+
+    }
+
+    .history-card{
+
+        max-height:170px;
+
+    }
+
+}
+
+/* ==========================
+   SMALL MOBILE
+========================== */
+
+@media (max-width:480px){
+
+    .converter-header{
+
+        padding:14px;
+
+    }
+
+    .converter-body{
+
+        padding:14px;
+
+    }
+
+    .converter-title{
+
+        font-size:1.25rem;
+
+    }
+
+    .converter-card{
+
+        padding:16px;
+
+    }
+
+    .converter-result-card{
+
+        padding:18px;
+
+    }
+
+    .converter-result-card h2{
+
+        font-size:1.9rem;
+
+    }
+
+}
+
+/* ==========================
+   LANDSCAPE MOBILE
+========================== */
+
+@media (orientation:landscape)
+and (max-height:540px){
+
+    .converter-header{
+
+        padding:10px 18px;
+
+    }
+
+    .converter-presets{
+
+        display:none;
+
+    }
+
+    .converter-card{
+
+        gap:14px;
+
+    }
+
+    .converter-field input,
+    .converter-field select{
+
+        height:48px;
+
+    }
+
+    .converter-result-card{
+
+        padding:16px;
+
+    }
+
+    .converter-result-card h2{
+
+        font-size:1.8rem;
+
+    }
+
+    .history-card{
+
+        display:none;
+
+    }
+
+}
+
+/* ===========================================
+   NOVA CONVERTER V2
+   PREMIUM EFFECTS
+=========================================== */
+
+/* ==========================
+   GLASS HOVER
+========================== */
+
+.converter-card,
+.converter-result-card,
+.history-card,
+.preset-card{
+
+    transition:
+
+        transform .28s ease,
+        border-color .28s ease,
+        background .28s ease,
+        box-shadow .28s ease;
+
+}
+
+.converter-card:hover,
+.converter-result-card:hover,
+.history-card:hover{
+
+    transform:translateY(-3px);
+
+    border-color:rgba(124,92,255,.20);
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.22);
+
+}
+
+/* ==========================
+   PRESET ANIMATION
+========================== */
+
+.preset-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.preset-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            120deg,
+
+            transparent,
+
+            rgba(255,255,255,.08),
+
+            transparent
+
+        );
+
+    transform:translateX(-120%);
+
+    transition:transform .65s ease;
+
+}
+
+.preset-card:hover::before{
+
+    transform:translateX(120%);
+
+}
+
+/* ==========================
+   INPUT HOVER
+========================== */
+
+.converter-field input,
+.converter-field select{
+
+    transition:
+
+        border-color .25s ease,
+
+        background .25s ease,
+
+        box-shadow .25s ease,
+
+        transform .25s ease;
+
+}
+
+.converter-field input:hover,
+.converter-field select:hover{
+
+    transform:translateY(-1px);
+
+    background:rgba(255,255,255,.06);
+
+}
+
+/* ==========================
+   SWAP BUTTON
+========================== */
+
+.swap-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.swap-btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-40%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(255,255,255,.28),
+
+            transparent 60%
+
+        );
+
+    opacity:0;
+
+    transition:opacity .35s;
+
+}
+
+.swap-btn:hover::after{
+
+    opacity:1;
+
+}
+
+.swap-btn:active{
+
+    transform:
+
+        scale(.94)
+
+        rotate(180deg);
+
+}
+
+/* ==========================
+   ACTION BUTTON
+========================== */
+
+.action-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.action-btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(255,255,255,.15),
+
+            transparent 65%
+
+        );
+
+    opacity:0;
+
+    transition:opacity .3s;
+
+}
+
+.action-btn:hover::after{
+
+    opacity:1;
+
+}
+
+.action-btn:active{
+
+    transform:scale(.96);
+
+}
+
+/* ==========================
+   HEADER BUTTONS
+========================== */
+
+.header-icon-btn:active{
+
+    transform:scale(.94);
+
+}
+
+/* ==========================
+   HISTORY ITEMS
+========================== */
+
+.converter-history-item{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.converter-history-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    bottom:0;
+
+    width:4px;
+
+    border-radius:20px;
+
+    background:var(--primary);
+
+    transform:scaleY(0);
+
+    transition:.25s;
+
+}
+
+.converter-history-item:hover::before{
+
+    transform:scaleY(1);
+
+}
+
+/* ==========================
+   FAVORITES PANEL
+========================== */
+
+.favorites-panel{
+
+    box-shadow:
+
+        -30px 0 60px rgba(0,0,0,.35);
+
+}
+
+/* ==========================
+   FADE UP
+========================== */
+
+.converter-main>*{
+
+    animation:
+
+        converterFade .45s ease both;
+
+}
+
+.converter-main>*:nth-child(2){
+
+    animation-delay:.05s;
+
+}
+
+.converter-main>*:nth-child(3){
+
+    animation-delay:.1s;
+
+}
+
+@keyframes converterFade{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(18px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+/* ==========================
+   RESULT GLOW
+========================== */
+
+.converter-result-card h2{
+
+    text-shadow:
+
+        0 0 24px rgba(124,92,255,.18);
+
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+.history-list::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+.history-list::-webkit-scrollbar-thumb{
+
+    background:rgba(124,92,255,.35);
+
+    border-radius:999px;
+
+}
+
+.history-list::-webkit-scrollbar-thumb:hover{
+
+    background:rgba(124,92,255,.55);
+
+}
+
+/* ===========================================
+   NOVA CONVERTER V2
+   LIGHT THEME
+=========================================== */
+
+body[data-theme="light"] .converter-header{
+
+    border-bottom:
+        1px solid rgba(15,23,42,.08);
+
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+body[data-theme="light"] .converter-card,
+body[data-theme="light"] .converter-result-card,
+body[data-theme="light"] .history-card{
+
+    background:
+
+        rgba(255,255,255,.78);
+
+    backdrop-filter:blur(24px);
+
+    border:
+
+        1px solid rgba(15,23,42,.08);
+
+    box-shadow:
+
+        0 20px 40px rgba(15,23,42,.06);
+
+}
+
+/* ==========================
+   PRESETS
+========================== */
+
+body[data-theme="light"] .preset-card{
+
+    background:
+
+        rgba(255,255,255,.82);
+
+    border:
+
+        1px solid rgba(15,23,42,.08);
+
+}
+
+body[data-theme="light"] .preset-card:hover{
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+        0 18px 36px rgba(124,92,255,.12);
+
+}
+
+/* ==========================
+   INPUTS
+========================== */
+
+body[data-theme="light"] .converter-field input,
+body[data-theme="light"] .converter-field select{
+
+    background:white;
+
+    color:#0f172a;
+
+    border:
+
+        1px solid rgba(15,23,42,.08);
+
+}
+
+body[data-theme="light"] .converter-field input:hover,
+body[data-theme="light"] .converter-field select:hover{
+
+    background:#fcfcfd;
+
+}
+
+body[data-theme="light"] .converter-field input:focus,
+body[data-theme="light"] .converter-field select:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+        0 0 0 4px rgba(124,92,255,.12);
+
+}
+
+/* ==========================
+   RESULT
+========================== */
+
+body[data-theme="light"] .converter-result-card{
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(124,92,255,.08),
+
+            rgba(255,255,255,.9)
+
+        );
+
+}
+
+body[data-theme="light"] .converter-result-card h2{
+
+    color:var(--primary);
+
+    text-shadow:none;
+
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+body[data-theme="light"] .action-btn{
+
+    background:white;
+
+    color:#0f172a;
+
+    border:
+
+        1px solid rgba(15,23,42,.08);
+
+}
+
+body[data-theme="light"] .action-btn:hover{
+
+    background:#fafafa;
+
+    border-color:var(--primary);
+
+}
+
+/* ==========================
+   HEADER BUTTONS
+========================== */
+
+body[data-theme="light"] .header-icon-btn{
+
+    background:white;
+
+    color:#0f172a;
+
+    border:
+
+        1px solid rgba(15,23,42,.08);
+
+}
+
+body[data-theme="light"] .header-icon-btn:hover{
+
+    background:#fafafa;
+
+}
+
+/* ==========================
+   HISTORY
+========================== */
+
+body[data-theme="light"] .converter-history-item{
+
+    background:white;
+
+    border:
+
+        1px solid rgba(15,23,42,.06);
+
+}
+
+body[data-theme="light"] .converter-history-item:hover{
+
+    background:#fcfcfd;
+
+}
+
+/* ==========================
+   CLEAR BUTTON
+========================== */
+
+body[data-theme="light"] .history-header button{
+
+    background:
+
+        rgba(220,38,38,.08);
+
+    border:
+
+        1px solid rgba(220,38,38,.15);
+
+    color:#dc2626;
+
+}
+
+body[data-theme="light"] .history-header button:hover{
+
+    background:
+
+        rgba(220,38,38,.14);
+
+}
+
+/* ==========================
+   FAVORITES PANEL
+========================== */
+
+body[data-theme="light"] .favorites-panel{
+
+    background:
+
+        rgba(255,255,255,.96);
+
+    border-left:
+
+        1px solid rgba(15,23,42,.08);
+
+    box-shadow:
+
+        -30px 0 50px rgba(15,23,42,.08);
+
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+body[data-theme="light"] .history-list::-webkit-scrollbar-thumb{
+
+    background:
+
+        rgba(124,92,255,.22);
+
+}
+
+body[data-theme="light"] .history-list::-webkit-scrollbar-thumb:hover{
+
+    background:
+
+        rgba(124,92,255,.42);
+
+}
+
