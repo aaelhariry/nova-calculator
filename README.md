@@ -1,9 +1,5 @@
 <div align="center">
 
-<img src="./assets/images/banner.png" alt="Nova Calculator Banner" width="100%">
-
-<br>
-
 # ✨ NOVA Calculator
 
 ### The Ultimate Modern Calculator Experience
