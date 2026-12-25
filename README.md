@@ -895,55 +895,11 @@ A premium calculator experience crafted for the modern web.
 
 ---
 
-# 📊 GitHub Statistics
-
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=tokyonight&border_radius=16&hide_border=true">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=tokyonight&border_radius=16&hide_border=true">
-
-</div>
-
----
-
 # 🔥 Contribution Activity
 
 <div align="center">
 
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=YOUR_USERNAME&theme=tokyo-night&hide_border=true&radius=16" width="100%">
-
-</div>
-
----
-
-# 🌍 Connect With Me
-
-<div align="center">
-
-<a href="https://github.com/YOUR_USERNAME">
-
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white">
-
-</a>
-
-<a href="https://linkedin.com/in/YOUR_LINKEDIN">
-
-<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white">
-
-</a>
-
-<a href="https://YOUR_WEBSITE.com">
-
-<img src="https://img.shields.io/badge/Website-7C5CFF?style=for-the-badge&logo=google-chrome&logoColor=white">
-
-</a>
-
-<a href="mailto:YOUR_EMAIL@example.com">
-
-<img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white">
-
-</a>
 
 </div>
 
@@ -1011,7 +967,7 @@ Every component was designed with care to create a smooth and enjoyable experien
 
 # NOVA Calculator
 
-### Built with ❤️ by Armin Panahi
+### Built with ❤️ by AHMEDATTTEF
 
 Modern tools for modern users.
 
